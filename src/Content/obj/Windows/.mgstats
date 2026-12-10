@@ -1,0 +1,10 @@
+Source File,Dest File,Processor Type,Content Type,Source File Size,Dest File Size,Build Seconds
+"C:/Users/ernes/source/repos/CabralFrogger/CabralFrogger/Content/Agua.png","C:/Users/ernes/source/repos/CabralFrogger/CabralFrogger/Content/bin/Windows/Agua.xnb","TextureProcessor","Texture2DContent",1388,968533,0,3692544
+"C:/Users/ernes/source/repos/CabralFrogger/CabralFrogger/Content/Auto1.png","C:/Users/ernes/source/repos/CabralFrogger/CabralFrogger/Content/bin/Windows/Auto1.xnb","TextureProcessor","Texture2DContent",1073,457717,0,0500014
+"C:/Users/ernes/source/repos/CabralFrogger/CabralFrogger/Content/Auto2.png","C:/Users/ernes/source/repos/CabralFrogger/CabralFrogger/Content/bin/Windows/Auto2.xnb","TextureProcessor","Texture2DContent",1169,457717,0,0355649
+"C:/Users/ernes/source/repos/CabralFrogger/CabralFrogger/Content/Auto3.png","C:/Users/ernes/source/repos/CabralFrogger/CabralFrogger/Content/bin/Windows/Auto3.xnb","TextureProcessor","Texture2DContent",1162,457717,0,0325446
+"C:/Users/ernes/source/repos/CabralFrogger/CabralFrogger/Content/Calle.png","C:/Users/ernes/source/repos/CabralFrogger/CabralFrogger/Content/bin/Windows/Calle.xnb","TextureProcessor","Texture2DContent",1387,968533,0,0875641
+"C:/Users/ernes/source/repos/CabralFrogger/CabralFrogger/Content/Meta.png","C:/Users/ernes/source/repos/CabralFrogger/CabralFrogger/Content/bin/Windows/Meta.xnb","TextureProcessor","Texture2DContent",5721,968533,0,1086299
+"C:/Users/ernes/source/repos/CabralFrogger/CabralFrogger/Content/Pasto.png","C:/Users/ernes/source/repos/CabralFrogger/CabralFrogger/Content/bin/Windows/Pasto.xnb","TextureProcessor","Texture2DContent",1388,968533,0,1132161
+"C:/Users/ernes/source/repos/CabralFrogger/CabralFrogger/Content/Rana.png","C:/Users/ernes/source/repos/CabralFrogger/CabralFrogger/Content/bin/Windows/Rana.xnb","TextureProcessor","Texture2DContent",450,76645,0,0400243
+"C:/Users/ernes/source/repos/CabralFrogger/CabralFrogger/Content/tronco.png","C:/Users/ernes/source/repos/CabralFrogger/CabralFrogger/Content/bin/Windows/tronco.xnb","TextureProcessor","Texture2DContent",381,79573,0,0198889

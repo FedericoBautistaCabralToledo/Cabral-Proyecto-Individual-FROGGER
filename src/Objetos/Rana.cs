@@ -98,7 +98,7 @@ namespace Cabral_FROGGER.Objetos
         /// <summary>Desplaza la rana (lo usa el tronco que la lleva).</summary>
         public void Transportar(float desplazamiento)
         {
-            X += desplazamiento;
+            X += desplazamiento*2;
         }
 
         /// <summary>True si la rana fue arrastrada fuera de los bordes del mapa.</summary>

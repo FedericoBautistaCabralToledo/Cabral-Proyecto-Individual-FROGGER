@@ -1,0 +1,20 @@
+[
+  {
+    "Id": 3,
+    "Nombre": "wow",
+    "Puntaje": 253,
+    "Muertes": 6
+  },
+  {
+    "Id": 1,
+    "Nombre": "test",
+    "Puntaje": 0,
+    "Muertes": 0
+  },
+  {
+    "Id": 2,
+    "Nombre": "hola",
+    "Puntaje": 0,
+    "Muertes": 0
+  }
+]

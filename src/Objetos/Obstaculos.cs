@@ -14,7 +14,7 @@ namespace Cabral_FROGGER.Objetos
     {
         // Velocidad aleatoria de cada obstaculo (pixeles por segundo)
         private const float VelocidadMinima = 90f;
-        private const float VelocidadMaxima = 260f;
+        private const float VelocidadMaxima = 350f;
 
         // Cuantos obstaculos hay por carril
         private const int ObstaculosPorCarril = 3;

@@ -11,7 +11,7 @@ namespace Cabral_FROGGER.Objetos
     internal class Mapa
     {
         // Tamaño en pixeles de cada celda (los PNG se escalan a este tamaño)
-        public const int TamanoCelda = 64;
+        public const int TamanoCelda = 32;
 
         // Tipos de celda (sirven como indice en el arreglo de texturas)
         public const int Pasto = 0;
@@ -19,15 +19,15 @@ namespace Cabral_FROGGER.Objetos
         public const int Agua = 2;
         public const int Meta = 3;
 
-        private const int CantidadColumnas = 13;
+        private const int CantidadColumnas = 20;
 
         // Tipo de cada fila, de arriba hacia abajo
         private static readonly int[] TipoPorFila =
         {
             Meta,                       // 0: llegada
-            Agua, Agua, Agua,           // 1-3: rio
+            Agua, Agua, Agua,Agua, Agua, Agua,// 1-3: rio
             Pasto,                      // 4: descanso
-            Calle, Calle, Calle, Calle, // 5-8: carretera
+            Calle, Calle, Calle, Calle,Calle, Calle, Calle, Calle, // 5-8: carretera
             Pasto, Pasto                // 9-10: inicio
         };
 

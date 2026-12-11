@@ -78,6 +78,14 @@
 /processorParam:Version=3.8.5.0
 /build:Calle.png
 
+#begin Fuente.spritefont
+/importer:FontDescriptionImporter
+/processor:FontDescriptionProcessor
+/processorParam:PremultiplyAlpha=True
+/processorParam:TextureFormat=Compressed
+/processorParam:Version=3.8.5.0
+/build:Fuente.spritefont
+
 #begin Meta.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -103,6 +111,14 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.0
 /build:Pasto.png
+
+#begin PressStart2P-Regular.ttf
+/importer:FontImporter
+/processor:FontDescriptionProcessor
+/processorParam:PremultiplyAlpha=True
+/processorParam:TextureFormat=Compressed
+/processorParam:Version=3.8.5.0
+/build:PressStart2P-Regular.ttf
 
 #begin Rana.png
 /importer:TextureImporter

@@ -4,10 +4,10 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace Cabral_FROGGER.Objetos
 {
-    /// <summary>
+
     /// Representa el escenario como una matriz: cada fila es un carril
     /// y cada celda tiene un tipo (pasto, calle, agua o meta).
-    /// </summary>
+
     internal class Mapa
     {
         // Tamaño en pixeles de cada celda (los PNG se escalan a este tamaño)
@@ -45,7 +45,7 @@ namespace Cabral_FROGGER.Objetos
             CargarCeldas();
         }
 
-        /// <summary>Llena la matriz segun el tipo de cada fila.</summary>
+        /// Llena la matriz segun el tipo de cada fila.
         private void CargarCeldas()
         {
             for (int fila = 0; fila < Filas; fila++)
@@ -57,7 +57,7 @@ namespace Cabral_FROGGER.Objetos
             }
         }
 
-        /// <summary>Carga los PNG desde el Content (nombres sin extension).</summary>
+        /// Carga los PNG desde el Content (nombres sin extension).
         public void LoadContent(ContentManager content)
         {
             texturas = new Texture2D[4];
@@ -67,20 +67,20 @@ namespace Cabral_FROGGER.Objetos
             texturas[Meta] = content.Load<Texture2D>("Meta");
         }
 
-        /// <summary>Devuelve true si la celda existe dentro de la matriz.</summary>
+        /// Devuelve true si la celda existe dentro de la matriz.
         public bool EstaDentro(Point celda)
         {
             return celda.X >= 0 && celda.X < Columnas
                 && celda.Y >= 0 && celda.Y < Filas;
         }
 
-        /// <summary>Tipo de la celda indicada (columna = X, fila = Y).</summary>
+        /// Tipo de la celda indicada (columna = X, fila = Y).
         public int ObtenerTipo(Point celda)
         {
             return celdas[celda.Y, celda.X];
         }
 
-        /// <summary>Celda donde empieza la rana: fila de abajo, columna central.</summary>
+        /// Celda donde empieza la rana: fila de abajo, columna central.
         public Point CeldaInicio()
         {
             return new Point(Columnas / 2, Filas - 1);

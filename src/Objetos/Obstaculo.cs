@@ -3,10 +3,10 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace Cabral_FROGGER.Objetos
 {
-    /// <summary>
+
     /// Un obstaculo individual. Se mueve en horizontal por su carril
     /// con una velocidad propia y reaparece del otro lado al salir de la pantalla.
-    /// </summary>
+
     internal class Obstaculo
     {
         private readonly Texture2D textura;
@@ -23,7 +23,7 @@ namespace Cabral_FROGGER.Objetos
             Velocidad = velocidad;
         }
 
-        /// <summary>Caja de colision, un poco mas chica que la celda para que sea justa.</summary>
+        /// Caja de colision, un poco mas chica que la celda para que sea justa.
         public Rectangle Hitbox
         {
             get

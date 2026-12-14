@@ -6,10 +6,10 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace Cabral_FROGGER.Objetos
 {
-    /// <summary>
+
     /// Administra todos los obstaculos: los crea en las filas de calle,
     /// los actualiza, los dibuja y detecta choques con la rana.
-    /// </summary>
+
     internal class Obstaculos
     {
         // Velocidad aleatoria de cada obstaculo (pixeles por segundo)
@@ -23,7 +23,7 @@ namespace Cabral_FROGGER.Objetos
         private readonly Random azar = new Random();
         private Texture2D[] variantes;
 
-        /// <summary>Carga las 3 variantes del obstaculo (obstaculo1, obstaculo2, obstaculo3).</summary>
+        /// Carga las 3 variantes del obstaculo (obstaculo1, obstaculo2, obstaculo3).
         public void LoadContent(ContentManager content)
         {
             variantes = new Texture2D[3];
@@ -33,7 +33,7 @@ namespace Cabral_FROGGER.Objetos
             }
         }
 
-        /// <summary>Crea los obstaculos en cada fila del mapa que sea calle.</summary>
+        /// Crea los obstaculos en cada fila del mapa que sea calle.
         public void Crear(Mapa mapa)
         {
             lista.Clear();
@@ -70,7 +70,7 @@ namespace Cabral_FROGGER.Objetos
             }
         }
 
-        /// <summary>True si algun obstaculo toca a la rana.</summary>
+        /// True si algun obstaculo toca a la rana.
         public bool Colisiona(Rana rana)
         {
             Rectangle cajaRana = rana.Hitbox;

@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Cabral_FROGGER.Datos
 {
-    /// <summary>Una fila de la tabla "usuarios".</summary>
+    /// Una fila de la tabla "usuarios".
     [Table("usuarios")]
     internal class Usuario
     {
@@ -14,16 +14,16 @@ namespace Cabral_FROGGER.Datos
         [Column("Nombre_Usuario")]
         public string Nombre { get; set; }
 
-        /// <summary>Mejor puntaje (highscore) del usuario.</summary>
+        /// Mejor puntaje (highscore) del usuario.
         [Column("Puntaje")]
         public int Puntaje { get; set; }
 
-        /// <summary>Muertes acumuladas de todas sus partidas.</summary>
+        /// Muertes acumuladas de todas sus partidas.
         [Column("Muertes")]
         public int Muertes { get; set; }
     }
 
-    /// <summary>Una fila de la tabla "partidas": el resultado de una partida jugada.</summary>
+    /// Una fila de la tabla "partidas": el resultado de una partida jugada.
     [Table("partidas")]
     internal class Partida
     {

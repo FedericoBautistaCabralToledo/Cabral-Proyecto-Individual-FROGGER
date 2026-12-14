@@ -3,10 +3,10 @@ using System.Collections.Generic;
 
 namespace Cabral_FROGGER.Datos
 {
-    /// <summary>
+
     /// Arbol binario de busqueda de usuarios, ordenado por nombre.
     /// Insertar, buscar y recorrer se hacen de forma recursiva.
-    /// </summary>
+
     internal class ArbolUsuarios
     {
         private class Nodo
@@ -50,7 +50,7 @@ namespace Cabral_FROGGER.Datos
             return nodo;
         }
 
-        /// <summary>Devuelve el usuario con ese nombre, o null si no esta.</summary>
+        /// Devuelve el usuario con ese nombre, o null si no esta.
         public Usuario Buscar(string nombre)
         {
             return Buscar(raiz, nombre);
@@ -72,7 +72,7 @@ namespace Cabral_FROGGER.Datos
                 : Buscar(nodo.Derecho, nombre);
         }
 
-        /// <summary>Todos los usuarios ordenados alfabeticamente (recorrido inorden).</summary>
+        /// Todos los usuarios ordenados alfabeticamente (recorrido inorden).
         public List<Usuario> EnOrden()
         {
             List<Usuario> resultado = new List<Usuario>();

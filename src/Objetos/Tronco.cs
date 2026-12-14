@@ -3,10 +3,10 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace Cabral_FROGGER.Objetos
 {
-    /// <summary>
+
     /// Un tronco que flota en el agua. Se mueve en horizontal y, si la rana
     /// esta encima, la lleva con el. Al salir de la pantalla reaparece del otro lado.
-    /// </summary>
+
     internal class Tronco
     {
         private readonly Texture2D textura;
@@ -27,7 +27,7 @@ namespace Cabral_FROGGER.Objetos
             Velocidad = velocidad;
         }
 
-        /// <summary>Zona del tronco sobre la que la rana puede pararse.</summary>
+        /// Zona del tronco sobre la que la rana puede pararse.
         public Rectangle Hitbox => new Rectangle(
             (int)x, Fila * Mapa.TamanoCelda, AnchoPixeles, Mapa.TamanoCelda);
 

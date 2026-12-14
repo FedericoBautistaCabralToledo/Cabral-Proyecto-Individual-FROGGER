@@ -4,21 +4,21 @@ using System.Linq;
 
 namespace Cabral_FROGGER.Datos
 {
-    /// <summary>
+
     /// Puente entre el juego y la base "frogger" (XAMPP).
     /// Si la base no esta disponible, el juego no se cae: se guarda el
     /// mensaje de error en "Ultimo" y se sigue jugando.
-    /// </summary>
+
     internal static class BaseDatos
     {
         private static int usuarioId = 0;          // 0 = todavia no hay usuario activo
         private static int partidaId = 0;          // 0 = la partida actual todavia no se guardo
         private static int muertesYaSumadas = 0;   // muertes de esta partida ya sumadas al usuario
 
-        /// <summary>Resultado de la ultima operacion (se puede mostrar en pantalla).</summary>
+        /// Resultado de la ultima operacion (se puede mostrar en pantalla).
         public static string Ultimo = "La base no fue llamada todavia";
 
-        /// <summary>Busca al usuario por nombre y, si no existe, lo crea.</summary>
+        /// Busca al usuario por nombre y, si no existe, lo crea.
         public static void IniciarSesion(string nombre)
         {
             partidaId = 0;
@@ -44,11 +44,11 @@ namespace Cabral_FROGGER.Datos
             catch (Exception ex) { Error(ex); }
         }
 
-        /// <summary>
+
         /// Guarda el avance de la partida actual. Se puede llamar muchas veces:
         /// la primera crea la fila en "partidas" y las siguientes la actualizan.
         /// Tambien actualiza el highscore y las muertes acumuladas del usuario.
-        /// </summary>
+
         public static void GuardarPartida(int puntaje, int saltos, int carriles, int muertes, int segundos)
         {
             if (usuarioId == 0)
@@ -93,10 +93,10 @@ namespace Cabral_FROGGER.Datos
             catch (Exception ex) { Error(ex); }
         }
 
-        /// <summary>
+
         /// Devuelve todos los usuarios SIN ordenar: el ordenamiento (insercion o
         /// seleccion) lo hace el juego a mano, como pide la consigna.
-        /// </summary>
+
         public static List<Usuario> ObtenerUsuarios()
         {
             try

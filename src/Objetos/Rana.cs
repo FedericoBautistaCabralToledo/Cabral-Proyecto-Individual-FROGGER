@@ -5,34 +5,34 @@ using Microsoft.Xna.Framework.Input;
 
 namespace Cabral_FROGGER.Objetos
 {
-    /// <summary>
+
     /// La rana salta de a una celda por cada pulsacion de tecla.
     /// Su posicion horizontal se guarda en pixeles (X) para poder ser
     /// arrastrada por los troncos; la fila (Y) siempre es un numero de carril.
-    /// </summary>
+
     internal class Rana
     {
         private readonly Texture2D textura;
         private KeyboardState tecladoAnterior;
 
-        /// <summary>Posicion horizontal en pixeles (borde izquierdo de la rana).</summary>
+        /// Posicion horizontal en pixeles (borde izquierdo de la rana).
         public float X { get; private set; }
 
-        /// <summary>Fila de la matriz donde esta la rana.</summary>
+        ///Fila de la matriz donde esta la rana.
         public int Fila { get; private set; }
 
-        /// <summary>Cantidad de saltos dados (para las estadisticas).</summary>
+        /// Cantidad de saltos dados (para las estadisticas).
         public int Saltos { get; private set; }
 
-        /// <summary>Celda mas cercana (X = columna, Y = fila).</summary>
+        /// Celda mas cercana (X = columna, Y = fila).
         public Point Celda => new Point((int)Math.Round(X / Mapa.TamanoCelda), Fila);
 
-        /// <summary>Punto central de la rana, usado para saber si esta sobre un tronco.</summary>
+        /// >Punto central de la rana, usado para saber si esta sobre un tronco.
         public Point Centro => new Point(
             (int)X + Mapa.TamanoCelda / 2,
             Fila * Mapa.TamanoCelda + Mapa.TamanoCelda / 2);
 
-        /// <summary>Caja de colision de la rana (un poco mas chica que la celda).</summary>
+        /// Caja de colision de la rana (un poco mas chica que la celda).
         public Rectangle Hitbox
         {
             get
@@ -52,7 +52,7 @@ namespace Cabral_FROGGER.Objetos
             Reiniciar(celdaInicial);
         }
 
-        /// <summary>Devuelve la rana a una celda (por ejemplo al morir).</summary>
+        /// Devuelve la rana a una celda (por ejemplo al morir).
         public void Reiniciar(Point celdaInicial)
         {
             X = celdaInicial.X * Mapa.TamanoCelda;
@@ -69,13 +69,13 @@ namespace Cabral_FROGGER.Objetos
             tecladoAnterior = teclado;
         }
 
-        /// <summary>True solo en el frame en que la tecla pasa de suelta a apretada.</summary>
+        /// True solo en el frame en que la tecla pasa de suelta a apretada.
         private bool Presionada(KeyboardState actual, Keys tecla)
         {
             return actual.IsKeyDown(tecla) && tecladoAnterior.IsKeyUp(tecla);
         }
 
-        /// <summary>Salta una celda si el destino esta dentro del mapa.</summary>
+        /// Salta una celda si el destino esta dentro del mapa.
         private void Mover(Point direccion, Mapa mapa)
         {
             int nuevaFila = Fila + direccion.Y;
@@ -95,13 +95,13 @@ namespace Cabral_FROGGER.Objetos
                 X = (float)Math.Round(X / Mapa.TamanoCelda) * Mapa.TamanoCelda;
         }
 
-        /// <summary>Desplaza la rana (lo usa el tronco que la lleva).</summary>
+        /// Desplaza la rana (lo usa el tronco que la lleva).
         public void Transportar(float desplazamiento)
         {
             X += desplazamiento*2;
         }
 
-        /// <summary>True si la rana fue arrastrada fuera de los bordes del mapa.</summary>
+        /// True si la rana fue arrastrada fuera de los bordes del mapa.
         public bool FueraDelMapa(Mapa mapa)
         {
             return X < -Mapa.TamanoCelda / 2f

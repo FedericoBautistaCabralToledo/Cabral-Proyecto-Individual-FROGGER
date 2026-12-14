@@ -6,16 +6,16 @@ using Cabral_FROGGER.Datos;
 
 namespace Cabral_FROGGER.Mecanicas
 {
-    /// <summary>
+
     /// Guarda y carga los usuarios en un archivo JSON.
     /// El archivo queda en la carpeta del juego: bin\Debug\net9.0-windows\usuarios.json
-    /// </summary>
+
     internal static class Guardado
     {
         private static readonly string Ruta =
             Path.Combine(AppContext.BaseDirectory, "usuarios.json");
 
-        /// <summary>Guarda la lista tal cual llega (hay que ordenarla antes).</summary>
+        /// Guarda la lista tal cual llega (hay que ordenarla antes).
         public static void Guardar(List<Usuario> usuariosOrdenados)
         {
             try
@@ -29,7 +29,7 @@ namespace Cabral_FROGGER.Mecanicas
             }
         }
 
-        /// <summary>Lee los usuarios guardados. Si no hay archivo, devuelve una lista vacia.</summary>
+        /// Lee los usuarios guardados. Si no hay archivo, devuelve una lista vacia.
         public static List<Usuario> Cargar()
         {
             try

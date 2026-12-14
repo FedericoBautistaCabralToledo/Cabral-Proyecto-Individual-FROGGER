@@ -4,10 +4,8 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace Cabral_FROGGER.Mecanicas
 {
-    /// <summary>
     /// Lleva el puntaje: 100 puntos por cada carril nuevo que alcanza la rana
     /// y 1000 por llegar a la meta. Tambien dibuja el marcador en pantalla.
-    /// </summary>
     internal class Puntaje
     {
         public int CarrilesPasados { get; private set; }
@@ -28,10 +26,10 @@ namespace Cabral_FROGGER.Mecanicas
             filaMasAlta = filaInicio;
         }
 
-        /// <summary>
+
         /// Suma puntos solo cuando la rana llega a una fila mas adelantada
         /// que todas las anteriores: ir y volver no da puntos de mas.
-        /// </summary>
+
         public void Actualizar(Rana rana)
         {
             if (rana.Fila < filaMasAlta)
@@ -47,7 +45,7 @@ namespace Cabral_FROGGER.Mecanicas
             Total += CarrilesPasados += filaMasAlta;
         }
 
-        /// <summary>Se llama cuando la rana vuelve al inicio (muerte o reinicio del juego).</summary>
+        /// Se llama cuando la rana vuelve al inicio (muerte o reinicio del juego).
         public void ReiniciarProgreso(int filaInicio)
         {
             filaMasAlta = filaInicio;

@@ -6,10 +6,10 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace Cabral_FROGGER.Objetos
 {
-    /// <summary>
+
     /// Administra los troncos del rio: los crea en las filas de agua, los mueve,
     /// lleva a la rana cuando esta encima y detecta si cae al agua.
-    /// </summary>
+
     internal class Troncos
     {
         // Velocidad aleatoria de cada carril del rio (pixeles por segundo)
@@ -29,7 +29,7 @@ namespace Cabral_FROGGER.Objetos
             textura = content.Load<Texture2D>("tronco");
         }
 
-        /// <summary>Crea los troncos en cada fila del mapa que sea agua.</summary>
+        /// Crea los troncos en cada fila del mapa que sea agua.
         public void Crear(Mapa mapa)
         {
             lista.Clear();
@@ -63,10 +63,10 @@ namespace Cabral_FROGGER.Objetos
             }
         }
 
-        /// <summary>
+
         /// Mueve los troncos y lleva a la rana si esta sobre uno.
         /// Devuelve false si la rana cayo al agua o fue arrastrada fuera del mapa.
-        /// </summary>
+
         public bool Update(GameTime gameTime, Mapa mapa, Rana rana)
         {
             bool enAgua = mapa.ObtenerTipo(new Point(0, rana.Fila)) == Mapa.Agua;
@@ -91,7 +91,7 @@ namespace Cabral_FROGGER.Objetos
             return !rana.FueraDelMapa(mapa);
         }
 
-        /// <summary>Devuelve el tronco que tiene el centro de la rana encima, o null.</summary>
+        /// Devuelve el tronco que tiene el centro de la rana encima, o null.
         private Tronco ObtenerBajo(Rana rana)
         {
             Point centro = rana.Centro;

@@ -2,7 +2,7 @@
 
 namespace Cabral_FROGGER.Datos
 {
-    /// <summary>Representa la conexion con la base "frogger".</summary>
+    /// Representa la conexion con la base "frogger".
     internal class AppDbContext : DbContext
     {
         public DbSet<Usuario> Usuarios => Set<Usuario>();

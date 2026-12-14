@@ -7,11 +7,11 @@ using Microsoft.Xna.Framework.Input;
 
 namespace Cabral_FROGGER.Mecanicas
 {
-    /// <summary>
+
     /// Pantalla inicial donde el jugador escribe su nombre.
     /// Recibe las letras que va tipeando (evento TextInput de la ventana),
     /// avisa cuando apreta Enter y muestra el ranking de los mejores puntajes.
-    /// </summary>
+
     internal class PedirNombre
     {
         private const int MaxLetras = 15;
@@ -19,12 +19,12 @@ namespace Cabral_FROGGER.Mecanicas
 
         private string nombre = "";
 
-        /// <summary>True cuando el jugador confirmo su nombre con Enter.</summary>
+        /// True cuando el jugador confirmo su nombre con Enter.
         public bool Terminado { get; private set; }
 
         public string Nombre => nombre.Trim();
 
-        /// <summary>Se llama cada vez que el jugador aprieta una tecla de texto.</summary>
+        /// Se llama cada vez que el jugador aprieta una tecla de texto
         public void AlEscribir(char caracter, Keys tecla)
         {
             if (tecla == Keys.Enter)
@@ -44,18 +44,18 @@ namespace Cabral_FROGGER.Mecanicas
             }
         }
 
-        /// <summary>
+
         /// Solo letras, numeros, espacio y guion bajo, sin acentos ni enie:
         /// la fuente del juego no tiene esos caracteres y daria error al dibujarlos.
-        /// </summary>
+
         private bool EsValido(char c)
         {
             bool esAscii = c >= ' ' && c <= '~';
             return esAscii && (char.IsLetterOrDigit(c) || c == '_' || c == ' ');
         }
 
-        /// <param name="mensaje">Aviso bajo el nombre (usuario nuevo, bienvenida, etc.).</param>
-        /// <param name="ranking">Usuarios ya ordenados de mayor a menor puntaje.</param>
+        /// <param name="mensaje">Aviso bajo el nombre (usuario nuevo, bienvenida, etc.)
+        /// <param name="ranking">Usuarios ya ordenados de mayor a menor puntaje.
         public void Draw(SpriteBatch spriteBatch, SpriteFont fuente, int ancho,
                          string mensaje, List<Usuario> ranking)
         {

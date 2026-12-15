@@ -1,11 +1,11 @@
-﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 namespace Cabral_FROGGER.Objetos
 {
 
-    /// Un obstaculo individual. Se mueve en horizontal por su carril
-    /// con una velocidad propia y reaparece del otro lado al salir de la pantalla.
+    /// Un obstaculo individual (un auto). Se mueve en horizontal con una velocidad
+    /// propia. El carril es quien decide cuando entra y cuando vuelve a la cola.
 
     internal class Obstaculo
     {
@@ -15,11 +15,10 @@ namespace Cabral_FROGGER.Objetos
         public int Fila { get; }            // carril (fila de la matriz)
         public float Velocidad { get; }     // pixeles por segundo; negativa = hacia la izquierda
 
-        public Obstaculo(Texture2D textura, int fila, float x, float velocidad)
+        public Obstaculo(Texture2D textura, int fila, float velocidad)
         {
             this.textura = textura;
             Fila = fila;
-            this.x = x;
             Velocidad = velocidad;
         }
 
@@ -37,16 +36,22 @@ namespace Cabral_FROGGER.Objetos
             }
         }
 
-        public void Update(GameTime gameTime, int anchoMapa)
+        /// Lo ubica justo afuera de la pantalla, del lado por el que va a entrar.
+        public void Colocar(int anchoMapa)
+        {
+            x = Velocidad > 0 ? -Mapa.TamanoCelda : anchoMapa;
+        }
+
+        /// True cuando ya cruzo toda la pantalla y salio por el otro lado.
+        public bool SalioDelMapa(int anchoMapa)
+        {
+            return Velocidad > 0 ? x > anchoMapa : x < -Mapa.TamanoCelda;
+        }
+
+        public void Update(GameTime gameTime)
         {
             float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
             x += Velocidad * dt;
-
-            // Si se sale por un lado, reaparece por el otro
-            if (Velocidad > 0 && x > anchoMapa)
-                x = -Mapa.TamanoCelda;
-            else if (Velocidad < 0 && x < -Mapa.TamanoCelda)
-                x = anchoMapa;
         }
 
         public void Draw(SpriteBatch spriteBatch)

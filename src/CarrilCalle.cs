@@ -5,11 +5,11 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace Cabral_FROGGER.Objetos
 {
-    /// <summary>
+
     /// Un carril de la calle. Usa una COLA (Queue) con los autos que esperan
     /// para entrar: cada cierto tiempo saca el primero (Dequeue) y lo pone en la calle,
     /// y cuando un auto sale de la pantalla vuelve al final de la cola (Enqueue).
-    /// </summary>
+
     internal class CarrilCalle
     {
         // Cada cuantos segundos entra un auto nuevo (se sortea entre estos valores)
@@ -29,7 +29,7 @@ namespace Cabral_FROGGER.Objetos
             SortearIntervalo();
         }
 
-        /// <summary>Pone un auto al final de la cola de espera.</summary>
+        /// Pone un auto al final de la cola de espera.
         public void AgregarAEspera(Obstaculo auto)
         {
             enEspera.Enqueue(auto);
@@ -64,7 +64,7 @@ namespace Cabral_FROGGER.Objetos
             }
         }
 
-        /// <summary>True si algun auto de este carril toca la caja indicada.</summary>
+        /// True si algun auto de este carril toca la caja indicada.
         public bool Colisiona(Rectangle caja)
         {
             foreach (Obstaculo auto in enCalle)

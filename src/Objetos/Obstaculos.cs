@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
@@ -7,23 +7,23 @@ using Microsoft.Xna.Framework.Graphics;
 namespace Cabral_FROGGER.Objetos
 {
 
-    /// Administra todos los obstaculos: los crea en las filas de calle,
+    /// Administra los carriles de la calle: crea un CarrilCalle por cada fila de calle,
     /// los actualiza, los dibuja y detecta choques con la rana.
 
     internal class Obstaculos
     {
-        // Velocidad aleatoria de cada obstaculo (pixeles por segundo)
+        // Velocidad aleatoria de cada auto (pixeles por segundo)
         private const float VelocidadMinima = 90f;
         private const float VelocidadMaxima = 350f;
 
-        // Cuantos obstaculos hay por carril
-        private const int ObstaculosPorCarril = 3;
+        // Cuantos autos tiene cada carril en total (esperando en la cola o circulando)
+        private const int AutosPorCarril = 5;
 
-        private readonly List<Obstaculo> lista = new List<Obstaculo>();
+        private readonly List<CarrilCalle> carriles = new List<CarrilCalle>();
         private readonly Random azar = new Random();
         private Texture2D[] variantes;
 
-        /// Carga las 3 variantes del obstaculo (obstaculo1, obstaculo2, obstaculo3).
+        /// Carga las 3 variantes del auto (Auto1, Auto2, Auto3).
         public void LoadContent(ContentManager content)
         {
             variantes = new Texture2D[3];
@@ -33,11 +33,11 @@ namespace Cabral_FROGGER.Objetos
             }
         }
 
-        /// Crea los obstaculos en cada fila del mapa que sea calle.
+        /// Crea un carril por cada fila de calle y le llena la cola de espera.
         public void Crear(Mapa mapa)
         {
-            lista.Clear();
-            int carril = 0;
+            carriles.Clear();
+            int numeroCarril = 0;
 
             for (int fila = 0; fila < mapa.Filas; fila++)
             {
@@ -45,39 +45,39 @@ namespace Cabral_FROGGER.Objetos
                     continue;
 
                 // Los carriles alternan de direccion: derecha, izquierda, derecha...
-                int direccion = (carril % 2 == 0) ? 1 : -1;
-                int separacion = mapa.Ancho / ObstaculosPorCarril;
+                int direccion = (numeroCarril % 2 == 0) ? 1 : -1;
+                CarrilCalle carril = new CarrilCalle(azar);
 
-                for (int i = 0; i < ObstaculosPorCarril; i++)
+                for (int i = 0; i < AutosPorCarril; i++)
                 {
-                    float x = i * separacion + azar.Next(0, Mapa.TamanoCelda);
                     float velocidad = direccion * (VelocidadMinima +
                         (float)azar.NextDouble() * (VelocidadMaxima - VelocidadMinima));
                     Texture2D textura = variantes[azar.Next(variantes.Length)];
 
-                    lista.Add(new Obstaculo(textura, fila, x, velocidad));
+                    carril.AgregarAEspera(new Obstaculo(textura, fila, velocidad));
                 }
 
-                carril++;
+                carriles.Add(carril);
+                numeroCarril++;
             }
         }
 
         public void Update(GameTime gameTime, Mapa mapa)
         {
-            foreach (Obstaculo obstaculo in lista)
+            foreach (CarrilCalle carril in carriles)
             {
-                obstaculo.Update(gameTime, mapa.Ancho);
+                carril.Update(gameTime, mapa.Ancho);
             }
         }
 
-        /// True si algun obstaculo toca a la rana.
+        /// True si algun auto toca a la rana.
         public bool Colisiona(Rana rana)
         {
             Rectangle cajaRana = rana.Hitbox;
 
-            foreach (Obstaculo obstaculo in lista)
+            foreach (CarrilCalle carril in carriles)
             {
-                if (obstaculo.Hitbox.Intersects(cajaRana))
+                if (carril.Colisiona(cajaRana))
                     return true;
             }
             return false;
@@ -85,9 +85,9 @@ namespace Cabral_FROGGER.Objetos
 
         public void Draw(SpriteBatch spriteBatch)
         {
-            foreach (Obstaculo obstaculo in lista)
+            foreach (CarrilCalle carril in carriles)
             {
-                obstaculo.Draw(spriteBatch);
+                carril.Draw(spriteBatch);
             }
         }
     }

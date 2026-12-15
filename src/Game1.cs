@@ -87,10 +87,10 @@ namespace CabralFrogger
             CargarUsuarios();
         }
 
-        /// <summary>
+
         /// Trae los usuarios de la base (o del archivo, si la base no responde),
         /// arma el ranking ordenado y genera el arbol de busqueda.
-        /// </summary>
+
         private void CargarUsuarios()
         {
             List<Usuario> usuarios = BaseDatos.ObtenerUsuarios();
@@ -151,7 +151,7 @@ namespace CabralFrogger
             base.Update(gameTime);
         }
 
-        /// <summary>Registra al usuario en la base y arranca el cronometro.</summary>
+        /// Registra al usuario en la base y arranca el cronometro.
         private void EmpezarPartida()
         {
             BaseDatos.IniciarSesion(pedirNombre.Nombre);
@@ -161,7 +161,7 @@ namespace CabralFrogger
             estado = Estado.Jugando;
         }
 
-        /// <summary>Deja todo como al principio, conservando el puntaje acumulado.</summary>
+        /// Deja todo como al principio, conservando el puntaje acumulado.
         private void ReiniciarJuego()
         {
             rana.Reiniciar(mapa.CeldaInicio());
@@ -170,11 +170,11 @@ namespace CabralFrogger
             puntaje.ReiniciarProgreso(rana.Fila);
         }
 
-        /// <summary>
+
         /// Guarda el avance de la partida en la base. Se llama al ganar puntos,
         /// al morir, al llegar a la meta y al cerrar el juego, asi no se pierde
         /// nada aunque se corte la ejecucion de golpe.
-        /// </summary>
+
         private void GuardarProgreso()
         {
             if (estado != Estado.Jugando)
@@ -191,7 +191,7 @@ namespace CabralFrogger
             Window.Title = BaseDatos.Ultimo;   // si hay un error, se ve en el titulo
         }
 
-        /// <summary>Deja el archivo de usuarios actualizado y ordenado por puntaje.</summary>
+        /// Deja el archivo de usuarios actualizado y ordenado por puntaje.
         private void ActualizarArchivo()
         {
             if (estado != Estado.Jugando)
@@ -205,7 +205,7 @@ namespace CabralFrogger
             }
         }
 
-        /// <summary>Mensaje de la pantalla de nombre: usa el arbol para buscar al usuario.</summary>
+        /// Mensaje de la pantalla de nombre: usa el arbol para buscar al usuario.
         private string MensajeNombre()
         {
             if (pedirNombre.Nombre.Length == 0)
